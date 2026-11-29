@@ -445,7 +445,24 @@ body.m-focus .m-foot{margin-top:auto}
 .m-shell .page:not(.m-detail) #mLearnBox>.s-row h2,.m-shell .page:not(.m-detail) #mPracBox>.s-row h2,.m-shell .page:not(.m-detail) #mPracBox>.s-metrics{display:none}
 .m-shell .page:not(.m-detail) #mLearnBox>.s-row .s-muted,.m-shell .page:not(.m-detail) #mPracBox>.s-row .s-muted{margin:0 0 4px}
 
-</style></head><body><div class="app"><header class="top"><div class="brand"><div class="logo">✦</div><div><strong>English Bloom</strong><small>Tu inglés, un día a la vez</small></div></div><div class="topright"><span class="chip">📚 <b id="totalWords"></b> palabras</span><span class="chip">🔥 <b id="streakTop">0</b> días</span></div></header><div class="layout"><aside class="side"><button class="nav active" data-page="home"><span>◫</span> Mi progreso</button><button class="nav" data-page="coach"><span>🌱</span> Mi método RAÍCES</button><button class="nav" data-page="cards"><span>▤</span> Tarjetas visuales</button><button class="nav" data-page="quiz"><span>✎</span> Evaluaciones</button><button class="nav" data-page="phrases"><span>☏</span> Frases cotidianas</button><button class="nav" data-page="conversation"><span>◉</span> Conversación</button><button class="nav" data-page="stats"><span>▥</span> Mis estadísticas</button><div class="sideNote"><strong>🎯 Meta: 2,000 palabras</strong><p>Avanza con sesiones cortas y repaso espaciado.</p><div class="mini"><i id="sideFill"></i></div><p id="sideText">0 / 2000 dominadas</p></div></aside><main>
+/* Arranque: mientras carga la app se muestra solo el ícono, nunca el diseño anterior */
+body.m-boot{overflow:hidden}
+body.m-boot .app{visibility:hidden}
+body.m-boot::before{content:"";position:fixed;inset:0;z-index:100;background:#f5f5fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%234c46bb'/%3E%3Crect x='28' y='20' width='11' height='56' rx='5.5' fill='white'/%3E%3Ccircle cx='50' cy='58.5' r='16' fill='none' stroke='white' stroke-width='11'/%3E%3Ccircle cx='72' cy='27' r='6.2' fill='%23f0b43e'/%3E%3C/svg%3E") center/88px no-repeat}
+
+/* Aviso para instalar la app */
+.m-install{display:flex;align-items:center;gap:12px;background:#eeedf9;border:1px solid #d5cdf7;border-radius:16px;padding:12px 12px 12px 14px;margin:0 0 12px}
+.m-install-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#4c46bb;display:grid;place-items:center}
+.m-install-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.m-install b{font-size:15px}
+.m-install small{font-size:12.5px}
+.m-shell .m-install .s-primary{flex:none;min-height:44px;padding:0 14px;white-space:nowrap}
+.m-shell .m-install-x{flex:none;width:36px;min-height:44px;border:0;background:none;color:#69708b;font-size:15px;padding:0}
+.m-ic{display:inline-block;width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#4c46bb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m-ok{background:#f3f9f4;border-color:#cfe6d6}
+.m-install-share{margin:14px 0}
+
+</style></head><body class="m-shell m-boot" onload="if(!window.BloomShell)document.body.className=''"><div class="app"><header class="top"><div class="brand"><div class="logo">✦</div><div><strong>English Bloom</strong><small>Tu inglés, un día a la vez</small></div></div><div class="topright"><span class="chip">📚 <b id="totalWords"></b> palabras</span><span class="chip">🔥 <b id="streakTop">0</b> días</span></div></header><div class="layout"><aside class="side"><button class="nav active" data-page="home"><span>◫</span> Mi progreso</button><button class="nav" data-page="coach"><span>🌱</span> Mi método RAÍCES</button><button class="nav" data-page="cards"><span>▤</span> Tarjetas visuales</button><button class="nav" data-page="quiz"><span>✎</span> Evaluaciones</button><button class="nav" data-page="phrases"><span>☏</span> Frases cotidianas</button><button class="nav" data-page="conversation"><span>◉</span> Conversación</button><button class="nav" data-page="stats"><span>▥</span> Mis estadísticas</button><div class="sideNote"><strong>🎯 Meta: 2,000 palabras</strong><p>Avanza con sesiones cortas y repaso espaciado.</p><div class="mini"><i id="sideFill"></i></div><p id="sideText">0 / 2000 dominadas</p></div></aside><main>
 <section class="page active" id="page-home"><div class="panel hero"><div class="eyebrow">TU AULA PERSONAL DE INGLÉS</div><h1>Unas pocas palabras hoy.<br>Grandes conversaciones mañana.</h1><p>Aprende con pistas visuales, escucha pronunciación real del dispositivo y practica con desafíos adaptados a tu progreso.</p><div class="actions"><button class="btn white" onclick="go('coach')">🌱 Aprender con RAÍCES →</button> <button class="btn" style="background:#ffffff24" onclick="go('quiz')">Hacer evaluación</button></div></div><div class="grid4"><div class="panel metric"><div class="cap">VOCABULARIO DISPONIBLE</div><div class="num" id="mTotal">—</div><div class="detail">Palabras y expresiones</div></div><div class="panel metric"><div class="cap">DOMINADAS</div><div class="num" id="mMaster">0</div><div class="detail">Con repasos correctos</div></div><div class="panel metric"><div class="cap">EN REPASO</div><div class="num" id="mDue">0</div><div class="detail">Por practicar hoy</div></div><div class="panel metric"><div class="cap">PRECISIÓN</div><div class="num" id="mAccuracy">—</div><div class="detail">En evaluaciones</div></div></div><div class="sectionTitle"><h2>Elige por dónde empezar</h2><span class="smallmuted">Ruta de estudio</span></div><div class="levels"><button class="level" onclick="setLevel('Fundamentos');go('cards')"><span style="font-size:30px">🌱</span><b>1. Primeras palabras</b><small>Saludos, pronombres y verbos esenciales.</small><div class="progress"><i style="width:10%"></i></div></button><button class="level" onclick="setLevel('Comida y bebida');go('cards')"><span style="font-size:30px">☕</span><b>2. Vida cotidiana</b><small>Comida, casa, compras y viajes.</small><div class="progress"><i style="width:30%"></i></div></button><button class="level" onclick="setLevel('Agricultura y ciencia');go('cards')"><span style="font-size:30px">🌾</span><b>3. Inglés profesional</b><small>Ciencia, agricultura y negocios.</small><div class="progress"><i style="width:60%"></i></div></button></div><div class="sectionTitle"><h2>Tu método de estudio</h2></div><div class="panel"><div class="notice"><b>Plan sugerido:</b> 15 palabras nuevas + 10 minutos de repaso + 5 frases habladas al día. Escucha, intenta recordar y luego responde una evaluación sin mirar la traducción.</div></div></section>
 <section class="page" id="page-coach">
   <div class="coach-hero"><div class="coach-kicker">ENGLISH BLOOM · SEGUNDA FASE</div>
@@ -4633,12 +4650,12 @@ travel|viajar|traveled|traveled|travels|by bus|en autobús|viajo|viajé`.split('
   const steps=plan(),next=steps.findIndex(s=>!s.done),set=activeDays(),p=P.summary(),m=MO.summary(),now=new Date(),n=streak(set);
   const date=now.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'}).toUpperCase(),tip=TIPS[Math.floor(now.getTime()/86400000)%TIPS.length];
   $('m-today').innerHTML=`<header class="m-hello"><div><span class="s-kicker">${e(date)}</span><h1>${next<0?'Clase de hoy completa':'Tu clase de hoy'}</h1></div><div class="m-streak" aria-label="${n} días seguidos"><b>${n}</b><small>${n===1?'día seguido':'días seguidos'}</small></div></header>
-  <div class="m-week" aria-label="Días practicados esta semana">${week(set)}</div>${pending()}
+  <div class="m-week" aria-label="Días practicados esta semana">${week(set)}</div>${installBanner()}${pending()}
   <ol class="m-plan">${steps.map((s,i)=>`<li><button type="button" class="m-step${s.done?' m-step-done':i===next?' m-step-next':''}" data-mstep="${i}"><span class="m-step-n">${s.done?'✓':i+1}</span><span class="m-row-main"><b>${s.title}</b><small>${s.done?'Hecho hoy · puedes repetirlo':s.sub}</small></span><span class="m-row-end">${s.done?'':'→'}</span></button></li>`).join('')}</ol>
   <button type="button" class="s-primary m-big" id="mGo">${next<0?'Seguir practicando →':(steps.some(s=>s.done)?'Continuar':'Empezar')+': '+steps[next].title.toLowerCase()+' →'}</button>
   <section class="m-card m-teacher"><span class="s-kicker">TU PROFE DICE</span><p>${e(tip)}</p></section>
   <section class="m-card"><span class="s-kicker">VAS AQUÍ</span>${meter('Nivel '+e(p.levelName)+' · frases',p.studied,p.total)}${meter('Moldes',m.done,m.total,m.due?' · '+m.due+' por repasar':'')}</section>`;
-  click('mPending',()=>tool(S.tab()));
+  click('mPending',()=>tool(S.tab()));click('mInstallGo',install);click('mInstallLater',()=>{try{localStorage.setItem(HIDE,String(Date.now()+7*86400000));}catch(x){}drawToday();});
   $('m-today').querySelectorAll('[data-mstep]').forEach(b=>b.onclick=()=>steps[+b.dataset.mstep].run());
   click('mGo',()=>{if(next<0)show('practice');else steps[next].run();});
  }
@@ -4675,26 +4692,69 @@ travel|viajar|traveled|traveled|travels|by bus|en autobús|viajo|viajé`.split('
   click('mOldProgress',()=>go('aulaProgress'));
  }
 
+ /* ---------- Instalar la app ----------
+    Android, Chrome y Edge permiten instalar con un botón (evento beforeinstallprompt). iPhone y iPad no ofrecen esa
+    función a las páginas: ahí se muestran los pasos de «Compartir → Agregar a inicio». */
+ const ua=navigator.userAgent||'',isIOS=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1),isAndroid=/android/i.test(ua);
+ const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Twitter/i.test(ua),web=/^https?:$/.test(location.protocol),HIDE='bloomInstallHide';
+ const installed=()=>!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ const SHARE='<svg class="m-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M7 11H5.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H17"/></svg>';
+ let deferred=null,justInstalled=false;
+ const refreshInstall=()=>{const cl=document.body.classList;if(cl.contains('m-on')&&!cl.contains('m-focus')&&(tab==='today'||tab==='more'&&more==='install'))draw();};
+ window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();deferred=ev;refreshInstall();});
+ window.addEventListener('appinstalled',()=>{deferred=null;justInstalled=true;refreshInstall();});
+ const note=msg=>{if(typeof toast==='function')toast(msg);};
+ function installBanner(){
+  let later=false;try{later=+localStorage.getItem(HIDE)>Date.now();}catch(x){}
+  if(!web||installed()||justInstalled||later)return '';
+  const sub=deferred?'Queda en tu pantalla de inicio y funciona sin internet.':isIOS?'En iPhone y iPad se añade desde el botón Compartir.':'Añádela a tu pantalla de inicio y ábrela como una app.';
+  return `<section class="m-install" aria-label="Instalar la app"><span class="m-install-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v7m0 0-2.6-2.6M12 14.5l2.6-2.6M10 18.5h4"/></svg></span><div class="m-row-main"><b>Instala English Bloom</b><small>${sub}</small></div><button type="button" class="s-primary" id="mInstallGo">${deferred?'Instalar':'Ver cómo'}</button><button type="button" class="m-install-x" id="mInstallLater" aria-label="Ahora no">✕</button></section>`;
+ }
+ async function install(){
+  if(!deferred){more='install';show('more');return;}
+  const ev=deferred;deferred=null;
+  try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==='accepted')justInstalled=true;}catch(x){}
+  refreshInstall();
+ }
+ async function shareApp(){
+  const url=location.href.split('#')[0].split('?')[0];
+  try{if(navigator.share){await navigator.share({title:'English Bloom',text:'App para aprender inglés. Ábrela y añádela a tu pantalla de inicio:',url});return;}
+   await navigator.clipboard.writeText(url);note('Enlace copiado. Pégalo en WhatsApp o donde quieras.');
+  }catch(x){if(x&&x.name==='AbortError')return;note('Copia este enlace: '+url);}
+ }
+ function drawInstall(el){
+  const steps=(title,items)=>`<section class="m-card"><h2>${title}</h2><ol class="f-steps">${items.map(x=>`<li>${x}</li>`).join('')}</ol></section>`;
+  const ios=steps('iPhone y iPad',[inApp?'Si abriste el enlace desde WhatsApp u otra app, toca <b>⋯</b> y elige <b>Abrir en Safari</b>.':'Abre esta página en <b>Safari</b>.',`Toca <b>Compartir</b> ${SHARE} en la barra del navegador.`,'Desliza hacia abajo y elige <b>Agregar a inicio</b> (en algunos equipos dice «Añadir a pantalla de inicio»).','Toca <b>Agregar</b>. El ícono queda en tu pantalla como cualquier app.']);
+  const android=steps('Android',['Abre esta página en <b>Chrome</b>.','Toca el menú <b>⋮</b>, arriba a la derecha.','Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.','Confirma con <b>Instalar</b>.']);
+  const pc=steps('Computadora',['En <b>Chrome</b> o <b>Edge</b>: pulsa el ícono de instalar al final de la barra de direcciones, o abre el menú y elige <b>Instalar English Bloom</b>.','En <b>Safari</b> (Mac): menú Archivo → <b>Agregar al Dock</b>.']);
+  const done=installed()||justInstalled,oneTap=!done&&web&&!!deferred,mine=isIOS?ios:isAndroid?android:pc,rest=(isIOS?'':ios)+(isAndroid?'':android)+(isIOS||isAndroid?pc:'');
+  const top=done?'<section class="m-card m-ok"><h2>Ya está instalada ✓</h2><p>Búscala en tu pantalla de inicio: se abre a pantalla completa, como cualquier app.</p></section>'
+   :!web?'<section class="m-card m-teacher"><h2>Ábrela desde su dirección web</h2><p>Abierta como archivo funciona en el navegador, pero no se puede instalar. Entra con el enlace de la app y vuelve a esta pantalla.</p></section>'
+   :oneTap?'<button type="button" class="s-primary m-big" id="mInstallNow">Instalar English Bloom</button><p class="s-muted">Tu navegador pedirá una confirmación. Después la encuentras en tu pantalla de inicio.</p>'
+   :'<p class="m-lead">Tu navegador no instala con un solo botón. Son cuatro pasos:</p>'+mine;
+  el.innerHTML=`<div class="s-row"><button type="button" class="s-button" id="mMoreBack">← Más</button><span class="s-kicker">TELÉFONO, TABLET O COMPUTADORA</span></div><h1 class="m-h1">Instalar la app</h1>${top}
+   ${web?`<div class="m-list m-install-share">${row('mShare2','Compartir la app','Envía el enlace a tu familia para que la instalen','↗')}</div>`:''}
+   <details class="s-source"><summary>${done||oneTap||!web?'Pasos en cada dispositivo':'Pasos en otros dispositivos'}</summary>${done||oneTap||!web?ios+android+pc:rest}</details>
+   <p class="s-muted">Instalada funciona sin internet; para oír las voces sin conexión usa «Guardar la voz sin conexión» en Más. El avance se guarda en cada dispositivo.</p>`;
+  click('mMoreBack',()=>{more=null;drawMore();window.scrollTo(0,0);});click('mInstallNow',install);click('mShare2',shareApp);
+ }
+
  /* ---------- Más ---------- */
  function drawMore(){const el=$('m-more');
   if(more==='help'){el.innerHTML=`<div class="s-row"><button type="button" class="s-button" id="mMoreBack">← Más</button><span class="s-kicker">AJUSTES Y AYUDA</span></div><h1 class="m-h1">Voz, pronunciación y ritmo</h1>${V&&V.count?`<section class="m-card"><h2>Voz de las frases</h2><div class="m-seg m-voices" role="radiogroup" aria-label="Voz de las frases">${V.voices().map(v=>`<button type="button" role="radio" data-mvoice="${v.key}" aria-checked="${v.on}" aria-selected="${v.on}">${e(v.label)}</button>`).join('')}</div><div class="s-actions"><button type="button" class="s-button" id="mVoiceTry">▶ Probar esta voz</button></div><div id="mVoiceSt" class="s-muted" role="status"></div><p class="s-muted">Moldes, frases, diálogos y cápsulas suenan con esta voz grabada (${V.count} audios). La voz del dispositivo, más abajo, se usa solo en el resto del material y cuando falta una grabación.</p></section>`:''}<div id="mHelpBox"></div><details class="s-source"><summary>Cómo estudiar en 15 minutos</summary><ol class="f-steps"><li><b>Molde del día:</b> escucha, elige la forma y dilo tú.</li><li><b>Frases de hoy:</b> escúchalas, léelas con la pronunciación escrita y recupéralas sin ver el inglés.</li><li><b>Úsalo:</b> un diálogo en modo rol o un reto.</li></ol><p class="s-muted">La voz es sintética y el micrófono es una señal aproximada: ninguno sustituye conversar con personas.</p></details>`;
    P.renderHelp($('mHelpBox'));const tryVoice=()=>api.audio("How's it going? I'd like to schedule a meeting for next week.",.95,null,'mVoiceSt');click('mVoiceTry',tryVoice);
    el.querySelectorAll('[data-mvoice]').forEach(b=>b.onclick=()=>{V.choose(b.dataset.mvoice);drawMore();tryVoice();});click('mMoreBack',()=>{api.stopAudio();more=null;drawMore();window.scrollTo(0,0);});return;}
-  if(more==='install'){el.innerHTML=`<div class="s-row"><button type="button" class="s-button" id="mMoreBack">← Más</button><span class="s-kicker">TELÉFONO Y TABLET</span></div><h1 class="m-h1">Ponla en tu pantalla de inicio</h1>
-   <section class="m-card"><h2>Android · Chrome</h2><ol class="f-steps"><li>Abre la dirección web de la app en Chrome.</li><li>Toca el menú <b>⋮</b> y elige <b>Agregar a pantalla principal</b> o <b>Instalar app</b>.</li><li>Ábrela desde el ícono: se ve a pantalla completa y funciona sin conexión.</li></ol></section>
-   <section class="m-card"><h2>iPhone y iPad · Safari</h2><ol class="f-steps"><li>Abre la dirección web de la app en Safari.</li><li>Toca <b>Compartir</b> (el cuadro con la flecha hacia arriba).</li><li>Elige <b>Agregar a inicio</b> y confirma.</li></ol></section>
-   <p class="s-muted">Para instalarla, la app tiene que estar publicada en una dirección web (https). Abierta como archivo suelto funciona en el navegador, pero no se instala. El avance se guarda en cada dispositivo: usa «Guardar mi progreso» y «Recuperar mi progreso» para pasarlo de uno a otro.</p>`;
-   click('mMoreBack',()=>{more=null;drawMore();window.scrollTo(0,0);});return;}
+  if(more==='install'){drawInstall(el);return;}
   el.innerHTML=`<header class="m-head"><h1>Más</h1></header>${pending()}
   <h2 class="m-group">Gramática paso a paso</h2><div class="m-list">${TOOLS.map(([id,t,sub])=>`<button type="button" class="m-row" data-mtool="${id}"><span class="m-row-main"><b>${t}</b><small>${sub}</small></span><span class="m-row-end">→</span></button>`).join('')}</div>
   <h2 class="m-group">Otros materiales</h2><div class="m-list">${row('mSituations','Situaciones de conversación','12 situaciones de vida diaria y agricultura')}${row('mCourse','Curso de vocabulario','2,183 palabras con imagen, voz y repaso')}</div>
-  <h2 class="m-group">Ajustes y ayuda</h2><div class="m-list">${row('mHelp','Voz, pronunciación y ritmo',V&&V.voices().length>1?'Voz de mujer u hombre, símbolos y frases por día':'Elige la voz, lee los símbolos y ajusta las frases por día')}${row('mInstall','Usarla en teléfono o tablet','Cómo ponerla en tu pantalla de inicio')}${canKeep()?row('mVoices','Guardar la voz sin conexión','Voz de '+e((V.voices().find(v=>v.on)||{label:''}).label.toLowerCase())+' · '+V.urls().length+' audios · unos '+Math.round(V.urls().length*14/1024)+' MB','↓'):''}${row('mExport','Guardar mi progreso','Descarga un archivo con todo tu avance','↓')}${row('mImport','Recuperar mi progreso','Carga un archivo guardado antes','↑')}</div>
+  <h2 class="m-group">Ajustes y ayuda</h2><div class="m-list">${row('mHelp','Voz, pronunciación y ritmo',V&&V.voices().length>1?'Voz de mujer u hombre, símbolos y frases por día':'Elige la voz, lee los símbolos y ajusta las frases por día')}${row('mInstall','Instalar la app',installed()?'Ya está instalada en este dispositivo':'En Android, iPhone, tablet o computadora',installed()?'✓':'→')}${web&&!installed()?row('mShare','Compartir la app','Envía el enlace a tu familia','↗'):''}${canKeep()?row('mVoices','Guardar la voz sin conexión','Voz de '+e((V.voices().find(v=>v.on)||{label:''}).label.toLowerCase())+' · '+V.urls().length+' audios · unos '+Math.round(V.urls().length*14/1024)+' MB','↓'):''}${row('mExport','Guardar mi progreso','Descarga un archivo con todo tu avance','↓')}${row('mImport','Recuperar mi progreso','Carga un archivo guardado antes','↑')}</div>
   <p class="s-muted">Tu avance vive en este navegador. Antes de cambiar de teléfono o de navegador, guárdalo y recupéralo en el nuevo.</p>`;
   click('mPending',()=>tool(S.tab()));
   el.querySelectorAll('[data-mtool]').forEach(b=>b.onclick=()=>tool(b.dataset.mtool));
   click('mSituations',()=>go('quickPractice'));click('mCourse',()=>go('fullCourse'));
   click('mHelp',()=>{more='help';drawMore();window.scrollTo(0,0);});click('mInstall',()=>{more='install';drawMore();window.scrollTo(0,0);});
-  click('mVoices',keepVoices);click('mExport',()=>$('exportData')&&$('exportData').click());click('mImport',()=>$('importData')&&$('importData').click());
+  click('mShare',shareApp);click('mVoices',keepVoices);click('mExport',()=>$('exportData')&&$('exportData').click());click('mImport',()=>$('importData')&&$('importData').click());
  }
 
  // Descarga todos los audios de voz: el service worker los guarda al pasar y quedan disponibles sin internet.
@@ -4707,6 +4767,8 @@ travel|viajar|traveled|traveled|travels|by bus|en autobús|viajo|viajé`.split('
  window.addEventListener('bloomvoices',()=>{if(tab==='more'&&more==='help'&&$('mHelpBox')&&document.body.classList.contains('m-on'))P.renderHelp($('mHelpBox'));});
  window.BloomShell={show,chrome,tool,tab:()=>tab};
  show('today');
+ // La página arranca oculta tras una pantalla de carga (clase m-boot) para que no se vea el diseño anterior mientras carga.
+ document.body.classList.remove('m-boot');
 })();
 
 </script><script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
